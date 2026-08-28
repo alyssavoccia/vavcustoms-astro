@@ -1,0 +1,160 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Seo from "@/components/Seo.astro";
+import BlueprintBg from "@/components/BlueprintBg.astro";
+import BuildProcess from "@/components/BuildProcess.astro";
+import tableSawSvg from "@/assets/icons/table-saw.svg";
+import cncSvg from "@/assets/icons/cnc-router.svg";
+import planerSvg from "@/assets/icons/planer.svg";
+import chiselSvg from "@/assets/icons/chisel.svg";
+import rulerSvg from "@/assets/icons/ruler.svg";
+import clampSvg from "@/assets/icons/clamp.svg";
+import grid2 from "@/assets/images/grid-images/cutting2.jpg";
+import grid4 from "@/assets/images/grid-images/table2.jpg";
+
+const powerTools = [
+  {
+    icon: tableSawSvg,
+    alt: "Table Saw Icon",
+    name: "Table Saw",
+    desc: "Used to make precise straight cuts in wood by pushing it across the blade.",
+  },
+  {
+    icon: cncSvg,
+    alt: "CNC Router Icon",
+    name: "CNC Router",
+    desc: "A computer-controlled machine that uses rotating tools to precisely carve, cut, or engrave.",
+  },
+  {
+    icon: planerSvg,
+    alt: "Planer Icon",
+    name: "Planer",
+    desc: "Shaves thin layers off a board's surface to make it uniformly thick and smooth.",
+  },
+];
+
+const handTools = [
+  {
+    icon: chiselSvg,
+    alt: "Chisel Icon",
+    name: "Chisel",
+    desc: "Sharp, beveled blade used to cut, shape, or carve wood, often driven by hand or a mallet.",
+  },
+  {
+    icon: rulerSvg,
+    alt: "Ruler Icon",
+    name: "Measuring Tools",
+    desc: "Tools used to measure distances, angles, and areas.",
+  },
+  {
+    icon: clampSvg,
+    alt: "Clamp Icon",
+    name: "Clamp",
+    desc: "Can never have too many, used to secure objects to a surface.",
+  },
+];
+---
+
+<BaseLayout>
+  <Seo
+    slot="head"
+    title="The Shop | VAV Customs"
+    description="A look at the tools, the process, and what I recommend for building high quality, one-of-a-kind pieces from wood."
+    keywords="Shop, tools, power tools, process, one-of-a-kind, custom, cnc, saw"
+  />
+
+  <div class="relative mt-14 md:mt-16.5 bg-lightgray py-20 px-12 text-center">
+    <BlueprintBg />
+    <div class="relative">
+      <h1 class="font-heading font-bold text-dark text-3xl md:text-6xl">The Shop</h1>
+      <p class="text-dark/70 mt-3 max-w-md mx-auto">
+        A look at the tools, the process, and what I recommend for building high quality, one-of-a-kind pieces from wood.
+      </p>
+    </div>
+  </div>
+  <section class="bg-white py-28 px-12">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="mb-10">
+        <p class="section-label">What We Use</p>
+        <h2 class="section-title">Tools in the Shop</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+        <div>
+          <h3 class="text-sm text-brand-600 tracking-widest uppercase pb-3 border-b border-lightbrown mb-6">
+            Power Tools
+          </h3>
+          <ul>
+            {
+              powerTools.map((tool, i) => (
+                <li class:list={["flex items-center gap-4 py-5", i < powerTools.length - 1 && "border-b border-dark-muted/20"]}>
+                  <div class="w-11 h-11 bg-brand-500/10 rounded-md border border-brand-500 flex items-center justify-center shrink-0">
+                    <Image class="size-8" src={tool.icon} alt={tool.alt} />
+                  </div>
+                  <div>
+                    <p class="font-heading font-bold text-lg leading-none mb-1">{tool.name}</p>
+                    <p class="text-dark/70 text-sm leading-none">{tool.desc}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm text-brand-600 tracking-widest uppercase pb-3 border-b border-lightbrown mb-6">
+            Hand Tools
+          </h3>
+          <ul>
+            {
+              handTools.map((tool, i) => (
+                <li class:list={["flex items-center gap-4 py-5", i < handTools.length - 1 && "border-b border-dark-muted/20"]}>
+                  <div class="w-11 h-11 bg-brand-500/10 rounded-md border border-brand-500 flex items-center justify-center shrink-0">
+                    <Image class="size-6" src={tool.icon} alt={tool.alt} />
+                  </div>
+                  <div>
+                    <p class="font-heading font-bold text-lg leading-none mb-1">{tool.name}</p>
+                    <p class="text-dark/70 text-sm leading-none">{tool.desc}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <BuildProcess />
+  <div class="py-10 px-12 bg-brand-500">
+    <div class="flex items-center justify-between max-w-screen-2xl mx-auto">
+      <p class="font-heading font-semibold text-xl text-white">Every piece built to order.</p>
+      <a href="/custom-build" class="btn btn-dark hover:bg-dark/90 hover:border-dark/90">Start a Project →</a>
+    </div>
+  </div>
+  <section class="py-28 px-12 bg-dark">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="section-label text-brand-500">More On The Way</p>
+          <h2 class="section-title text-white">Behind the Build</h2>
+        </div>
+        <a href="#" target="_blank" class="btn btn-white-outline">Follow on Instagram</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-1">
+        <img
+          class="aspect-4/5 object-cover"
+          src="https://images.unsplash.com/photo-1624451322046-a31372fa6e3e?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="CNC Placeholder"
+          loading="lazy"
+        />
+        <Image class="aspect-4/5 object-cover" src={grid2} alt="Cutting Board" loading="lazy" />
+        <img
+          class="aspect-4/5 object-cover"
+          src="https://images.unsplash.com/photo-1520554704788-a6a2e7854290?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="Using nailgun on 2 pieces of wood"
+          loading="lazy"
+        />
+        <Image class="aspect-4/5 object-cover" src={grid4} alt="Coffee Table" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

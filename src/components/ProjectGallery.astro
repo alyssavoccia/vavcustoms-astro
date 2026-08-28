@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import BlueprintBg from "@/components/BlueprintBg.astro";
+import kitchenShelf from "@/assets/images/grid-images/shelf2.jpg";
+import bathroomVanity from "@/assets/images/grid-images/vanity1.jpg";
+import coffeeTable from "@/assets/images/grid-images/table1.jpg";
+import bathroomMirror from "@/assets/images/grid-images/mirror1.jpg";
+import cuttingBoard from "@/assets/images/grid-images/cutting1.jpg";
+import bathroomMirrorVanity from "@/assets/images/grid-images/bathroom1.jpg";
+import stepStool from "@/assets/images/grid-images/step1.jpg";
+import fullBathroom from "@/assets/images/grid-images/bathroom2.jpeg";
+import upCloseShelf from "@/assets/images/grid-images/shelf1.jpg";
+
+const items = [
+  { src: kitchenShelf, alt: "Wood Shelf", label: "Kitchen Shelf", ratio: "video" },
+  { src: bathroomVanity, alt: "Bathroom Vanity", label: "Bathroom Vanity", ratio: "square" },
+  { src: coffeeTable, alt: "Coffee Table", label: "Coffee Table", ratio: "video" },
+  { src: bathroomMirror, alt: "Bathroom Mirror", label: "Bathroom Mirror", ratio: "square" },
+  { src: cuttingBoard, alt: "Cutting Board", label: "Cutting Board", ratio: "video" },
+  { src: bathroomMirrorVanity, alt: "Bathroom Mirror & Vanity", label: "Bathroom Mirror & Vanity", ratio: "square" },
+  { src: stepStool, alt: "Step Stool", label: "Step Stool", ratio: "video", objectTop: true },
+  { src: fullBathroom, alt: "Bathroom Towel Holder, Mirror, & Vanity", label: "Bathroom Towel Holder, Mirror, & Vanity", ratio: "square" },
+  { src: upCloseShelf, alt: "Close up of Shelf", label: "Kitchen Shelf", ratio: "video" },
+];
+---
+
+<section class="relative py-28 px-12 bg-lightgray" id="gallery">
+  <BlueprintBg />
+  <div class="max-w-screen-2xl mx-auto">
+    <div class="mb-12">
+      <div class="relative">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title text-dark">Project Gallery</h2>
+      </div>
+    </div>
+    <div class="mt-10 columns-1 md:columns-2 lg:columns-3 gap-4">
+      {
+        items.map((item) => (
+          <div class="relative">
+            <Image
+              class={`w-full mb-4 aspect-${item.ratio} object-cover ${item.objectTop ? "object-top" : ""}`}
+              src={item.src}
+              alt={item.alt}
+              loading="lazy"
+            />
+            <p class="font-heading font-semibold text-white/60 bg-dark-mid px-4 py-2 absolute bottom-0 left-0">
+              {item.label}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

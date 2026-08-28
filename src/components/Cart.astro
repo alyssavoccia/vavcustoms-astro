@@ -1,0 +1,233 @@
+<div id="cart-root" class="relative z-50" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+  <div id="cart-overlay" class="fixed inset-0 bg-dark/60 transition-all duration-300 ease-in-out opacity-0 invisible" aria-hidden="true">
+  </div>
+  <div id="cart-panel-wrap" class="pointer-events-none fixed inset-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 translate-x-full">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+        <div id="cart-panel" class="bg-white pointer-events-auto w-screen max-w-md transform transition-transform duration-300 ease-in-out translate-x-full">
+          <div class="flex h-full flex-col overflow-y-scroll bg-warmwhite border-l border-midgray/90 shadow-xl">
+            <div class="flex-1 overflow-y-auto">
+              <div class="bg-lightgray flex items-center justify-between px-4 py-6 sm:px-6">
+                <div>
+                  <h2 class="text-brand-500 text-sm uppercase" id="slide-over-title">Your Cart</h2>
+                  <p id="cart-item-summary" class="text-warmwhite">0 items</p>
+                </div>
+                <div class="ml-3 flex h-7 items-center">
+                  <button
+                    id="cart-close"
+                    type="button"
+                    class="relative cursor-pointer -m-2 p-2 text-dark hover:text-dark/80 transition duration-150 ease-in-out"
+                  >
+                    <span class="sr-only">Close panel</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+                      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="mt-8">
+                <div class="flow-root">
+                  <ul id="cart-items-list" role="list" class="-my-6 divide-y divide-gray-200"></ul>
+                </div>
+              </div>
+            </div>
+            <div class="border-t border-midgray px-4 py-6 sm:px-6">
+              <div class="flex justify-between text-base font-medium">
+                <p>Subtotal</p>
+                <p id="cart-subtotal">$0.00</p>
+              </div>
+              <p class="mt-0.5 text-sm text-dark-muted">Shipping and taxes calculated at checkout.</p>
+              <div class="mt-6">
+                <button
+                  id="cart-checkout"
+                  disabled
+                  class="btn btn-dark w-full disabled:bg-dark/60 disabled:border-dark/60 disabled:cursor-not-allowed"
+                >
+                  Checkout
+                </button>
+              </div>
+              <div class="mt-6 flex justify-center text-center text-sm text-dark-muted">
+                <p>
+                  or
+                  <button
+                    id="cart-continue"
+                    type="button"
+                    class="cursor-pointer font-medium text-dark-mid hover:text-dark-mid/70 ml-1 transition duration-150 ease-in-out"
+                  >
+                    Continue Shopping
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<template id="cart-empty-template">
+  <div class="flex flex-col items-center justify-center py-8">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-dark-mid/30 mb-2" aria-hidden="true">
+      <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+    </svg>
+    <p class="font-heading font-bold text-xl mb-2">Your cart is empty.</p>
+    <p class="text-dark-mid text-sm">Start shopping to add items to your cart.</p>
+    <a href="/store" class="btn btn-primary mt-4" id="cart-empty-shop-link">Shop Now</a>
+  </div>
+</template>
+
+<template id="cart-item-template">
+  <li class="py-6 border-b border-midgray/20">
+    <div class="flex px-4 sm:px-6">
+      <div class="size-24 shrink-0 overflow-hidden cart-item-image-wrap">
+        <img class="size-full object-cover cart-item-image" src="" alt="" />
+      </div>
+      <div class="ml-4 flex flex-1 flex-col">
+        <div>
+          <div class="flex justify-between text-base font-medium">
+            <h3>
+              <span class="cart-item-title"></span>
+              <span class="text-sm text-dark-muted block cart-item-variant"></span>
+            </h3>
+            <p class="ml-4 cart-item-line-total"></p>
+          </div>
+          <p class="text-xs text-dark-muted text-right cart-item-unit-price"></p>
+        </div>
+        <div class="flex flex-1 items-end justify-between text-sm">
+          <div class="flex items-center space-x-2">
+            <button class="cart-item-decrement cursor-pointer w-6 h-6 flex items-center justify-center border border-midgray hover:border-midgray/60 transition duration-150 ease-in-out">-</button>
+            <span class="text-dark-mid min-w-8 text-center cart-item-qty"></span>
+            <button class="cart-item-increment cursor-pointer w-6 h-6 flex items-center justify-center border border-midgray hover:border-midgray/60 transition duration-150 ease-in-out">+</button>
+          </div>
+          <div class="flex">
+            <button class="cart-item-remove cursor-pointer font-medium text-dark-mid hover:text-dark-mid/70 transition duration-150 ease-in-out">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+</template>
+
+<script>
+  import {
+    isCartOpen,
+    cartItems,
+    openCart,
+    closeCart,
+    updateQuantity,
+    removeFromCart,
+    createCheckout,
+    getCartTotal,
+    getCartCount,
+  } from "@/stores/cart";
+
+  const overlay = document.getElementById("cart-overlay")!;
+  const panelWrap = document.getElementById("cart-panel-wrap")!;
+  const panel = document.getElementById("cart-panel")!;
+  const closeBtn = document.getElementById("cart-close")!;
+  const continueBtn = document.getElementById("cart-continue")!;
+  const checkoutBtn = document.getElementById("cart-checkout") as HTMLButtonElement;
+  const itemSummary = document.getElementById("cart-item-summary")!;
+  const itemsList = document.getElementById("cart-items-list")!;
+  const subtotalEl = document.getElementById("cart-subtotal")!;
+  const emptyTemplate = document.getElementById("cart-empty-template") as HTMLTemplateElement;
+  const itemTemplate = document.getElementById("cart-item-template") as HTMLTemplateElement;
+
+  function renderOpenState(open) {
+    overlay.classList.toggle("opacity-100", open);
+    overlay.classList.toggle("visible", open);
+    overlay.classList.toggle("opacity-0", !open);
+    overlay.classList.toggle("invisible", !open);
+
+    panelWrap.classList.toggle("opacity-100", open);
+    panelWrap.classList.toggle("translate-x-0", open);
+    panelWrap.classList.toggle("opacity-0", !open);
+    panelWrap.classList.toggle("translate-x-full", !open);
+
+    panel.classList.toggle("translate-x-0", open);
+    panel.classList.toggle("translate-x-full", !open);
+  }
+
+  function renderItems(items) {
+    const count = getCartCount(items);
+    itemSummary.textContent = `${count} ${count === 1 ? "item" : "items"}`;
+    subtotalEl.textContent = `$${getCartTotal(items).toFixed(2)}`;
+    checkoutBtn.disabled = items.length === 0;
+
+    itemsList.innerHTML = "";
+
+    if (items.length === 0) {
+      itemsList.appendChild(emptyTemplate.content.cloneNode(true));
+      return;
+    }
+
+    for (const item of items) {
+      const node = itemTemplate.content.cloneNode(true) as DocumentFragment;
+      const imageWrap = node.querySelector(".cart-item-image-wrap")!;
+      const img = node.querySelector(".cart-item-image") as HTMLImageElement;
+
+      if (item.image) {
+        img.src = item.image;
+        img.alt = item.title;
+      } else {
+        imageWrap.innerHTML = '<div class="size-full bg-lightgray flex items-center justify-center"><span class="text-xs">No image</span></div>';
+      }
+
+      node.querySelector(".cart-item-title")!.textContent = item.title;
+      const variantEl = node.querySelector(".cart-item-variant")!;
+      if (item.variant) variantEl.textContent = item.variant;
+
+      node.querySelector(".cart-item-line-total")!.textContent = `$${(item.price * item.quantity).toFixed(2)}`;
+
+      const unitPriceEl = node.querySelector(".cart-item-unit-price")!;
+      if (item.quantity > 1) {
+        unitPriceEl.textContent = `($${item.price.toFixed(2)} x ${item.quantity})`;
+      }
+
+      node.querySelector(".cart-item-qty")!.textContent = `Qty ${item.quantity}`;
+
+      node.querySelector(".cart-item-decrement")!.addEventListener("click", () => {
+        updateQuantity(item.variantId, item.quantity - 1);
+      });
+      
+      node.querySelector(".cart-item-increment")!.addEventListener("click", () => {
+        updateQuantity(item.variantId, item.quantity + 1);
+      });
+
+      node.querySelector(".cart-item-remove")!.addEventListener("click", () => {
+        removeFromCart(item.variantId);
+      });
+
+      itemsList.appendChild(node);
+    }
+  }
+
+  function updateHeaderBadges(items) {
+    const count = getCartCount(items);
+    document.querySelectorAll(".cart-count").forEach((el) => {
+      el.textContent = count > 99 ? "99+" : String(count);
+      el.classList.toggle("hidden", count === 0);
+      el.classList.toggle("flex", count > 0);
+    });
+  }
+
+  isCartOpen.listen(renderOpenState);
+  renderOpenState(isCartOpen.get());
+
+  cartItems.listen((items) => {
+    renderItems(items);
+    updateHeaderBadges(items);
+  });
+  renderItems(cartItems.get());
+  updateHeaderBadges(cartItems.get());
+
+  overlay.addEventListener("click", closeCart);
+  closeBtn.addEventListener("click", closeCart);
+  continueBtn.addEventListener("click", closeCart);
+  checkoutBtn.addEventListener("click", () => createCheckout());
+
+  document.getElementById("cart-open-mobile")?.addEventListener("click", openCart);
+  document.getElementById("cart-open-desktop")?.addEventListener("click", openCart);
+</script>

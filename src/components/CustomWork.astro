@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import tableImg from "@/assets/images/custom-work-furniture.jpg";
+import bakeryImg from "@/assets/images/custom-work-cnc.jpg";
+import vanityImg from "@/assets/images/custom-work-vanity.jpg";
+---
+
+<section class="py-28 px-12">
+  <div class="max-w-screen-2xl mx-auto">
+    <div class="mb-12">
+      <div>
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Custom Work</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+      <div class="relative">
+        <Image class="w-full h-full object-cover" src={tableImg} alt="Custom coffee table" loading="lazy" />
+        <h3 class="font-semibold text-white/60 bg-dark px-4 py-2 absolute bottom-0 left-0">Furniture</h3>
+      </div>
+      <div class="relative">
+        <Image class="w-full h-full object-cover" src={bakeryImg} alt="Custom cutting board" loading="lazy" />
+        <h3 class="font-semibold text-white/60 bg-dark px-4 py-2 absolute bottom-0 left-0">CNC Projects</h3>
+      </div>
+      <div class="relative">
+        <Image class="w-full h-full object-cover" src={vanityImg} alt="Custom bathroom vanity" loading="lazy" />
+        <h3 class="font-semibold text-white/60 bg-dark px-4 py-2 absolute bottom-0 left-0">Cabinets/Vanities</h3>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 items-center border-t border-dark-muted/30 pt-12 mt-12">
+      <div class="text-start">
+        <h2 class="font-heading font-bold text-3xl">Have a custom project in mind?</h2>
+        <p class="text-dark-mid/80 text-lg">Let us know how we can help!</p>
+      </div>
+      <div class="justify-self-start mt-3 md:justify-self-end md:mt-0">
+        <a href="/custom-build" class="btn btn-primary">Start a Custom Build</a>
+      </div>
+    </div>
+  </div>
+</section>

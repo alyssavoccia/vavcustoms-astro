@@ -1,0 +1,78 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Seo from "@/components/Seo.astro";
+import BlueprintBg from "@/components/BlueprintBg.astro";
+import StoreProductsList from "@/components/StoreProductsList.astro";
+---
+
+<BaseLayout>
+  <Seo
+    slot="head"
+    title="Store | VAV Customs"
+    description="Custom woodworking company specializing in high quality, one-of-a-kind pieces."
+  />
+
+  <div class="relative w-full bg-lightgray h-120">
+    <BlueprintBg />
+    <div class="flex items-center justify-center w-full h-full pt-14">
+      <div class="relative text-center px-4 md:px-0">
+        <p class="font-mono text-brand-500 text-sm uppercase tracking-widest mb-3">Fine Handcrafted Woodwork</p>
+        <h1 class="font-heading font-bold text-dark text-3xl md:text-6xl">The Store</h1>
+        <p class="text-dark/70 mt-3">Have a specific piece in mind? We can turn your dream item into reality.</p>
+        <a href="/custom-build" class="btn btn-primary mt-6">Custom Build</a>
+      </div>
+    </div>
+  </div>
+  <section class="relative py-20 px-12 bg-dark border-y-2 border-midgray">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <div class="flex flex-col items-center text-center py-8 px-10 border-0 md:border-r border-midgray/10">
+          <div class="inline-flex rounded-md border border-brand-500/60 p-3 bg-brand-500/10 mb-5">
+            <svg class="text-brand-500" xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+              <path d="m15 5 4 4"/><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m2 22 5.5-1.5L21.17 6.83a2.82 2.82 0 0 0-4-4L3.5 16.5Z"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-2 md:text-xl">Customizable</h3>
+          <p class="text-sm text-white/70">
+            We want this to be your dream item. We support fully custom builds, down to the finish and stain.
+          </p>
+        </div>
+        <div class="flex flex-col items-center text-center py-8 px-10 border-0 md:border-r border-midgray/10">
+          <div class="inline-flex rounded-md border border-brand-500/60 p-3 bg-brand-500/10 mb-5">
+            <svg class="text-brand-500" xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-2 md:text-xl">Quick Response</h3>
+          <p class="text-sm text-white/70">
+            No one likes waiting. We strive to respond to customers and ship orders as quickly as possible.
+          </p>
+        </div>
+        <div class="flex flex-col items-center text-center py-8 px-10">
+          <div class="inline-flex rounded-md border border-brand-500/60 p-3 bg-brand-500/10 mb-5">
+            <svg class="text-brand-500" xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-white text-lg mb-2 md:text-xl">Customer Service</h3>
+          <p class="text-sm text-white/70">
+            This is a big purchase, which is why we give personalized attention and tailored solutions for each customer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <StoreProductsList />
+  <section class="py-28 px-12 bg-dark">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="text-center">
+        <p class="section-label text-brand-500 mb-4">Can't find what you're looking for?</p>
+        <h2 class="section-title text-white mb-4">Custom Woodwork is Here</h2>
+        <p class="text-white/70 max-w-lg mx-auto mb-4">
+          Have a specific piece that you're looking for? We're able to turn your dream item into a reality.
+        </p>
+        <a href="/custom-build" class="btn btn-primary">Start a Custom Build</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

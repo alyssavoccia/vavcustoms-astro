@@ -1,0 +1,45 @@
+---
+const { product } = Astro.props;
+const images = product.images.edges;
+const first = images[0]?.node;
+---
+
+<div>
+  <div class="sticky top-34 h-auto">
+    <div class="overflow-hidden aspect-square bg-lightgray border border-midgray">
+      <img
+        id="gallery-main-image"
+        class="w-full h-full object-cover transition duration-150 ease-in-out"
+        src={first?.url}
+        alt={first?.altText || product.title}
+      />
+    </div>
+    <div class="grid grid-cols-4 gap-0.5 mt-0.5">
+      {
+        images.map(({ node }, i) => (
+          <div
+            class:list={["gallery-thumb overflow-hidden aspect-square", i === 0 && "border border-brand-500"]}
+            data-url={node.url}
+            data-alt={node.altText || product.title}
+          >
+            <img class="w-full h-full object-cover transition duration-150 ease-in-out" src={node.url} alt={node.altText || product.title} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  const mainImage = document.getElementById("gallery-main-image") as HTMLImageElement;
+  const thumbs = document.querySelectorAll<HTMLElement>(".gallery-thumb");
+
+  thumbs.forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      mainImage.src = thumb.dataset.url || "";
+      mainImage.alt = thumb.dataset.alt || "";
+      thumbs.forEach((t) => t.classList.remove("border", "border-brand-500"));
+      thumb.classList.add("border", "border-brand-500");
+    });
+  });
+</script>

@@ -1,0 +1,100 @@
+---
+const { product } = Astro.props;
+
+const isAvailable = product?.variants?.edges?.[0]?.node?.availableForSale ?? false;
+const price = Number(product.priceRange.minVariantPrice.amount);
+const features = product?.features?.references?.nodes ?? [];
+const careInstructions = product?.care_instructions?.references?.nodes ?? [];
+---
+
+<div>
+  <p class:list={["text-xxs uppercase", isAvailable ? "text-green-700" : "text-red-700"]}>
+    {isAvailable ? "In Stock" : "Out of Stock"}
+  </p>
+  <h1 class="font-heading font-bold text-4xl mb-2">{product.title}</h1>
+  <div class="h-px bg-midgray my-6"></div>
+  <p class="font-heading text-3xl font-semibold mb-6">${price.toFixed(2)}</p>
+  <button
+    id="pd-add-to-cart"
+    class:list={["btn btn-dark w-full mb-2", !isAvailable && "bg-mutedbrown border-mutedbrown cursor-not-allowed"]}
+    disabled={!isAvailable}
+    data-product={JSON.stringify(product)}
+  >
+    Add to Cart
+  </button>
+  <a
+    href="/custom-build"
+    class="btn btn-secondary text-center w-full border-mutedbrown text-mutedbrown hover:border-brand-500 hover:text-brand-500"
+  >
+    Request Custom Version
+    <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+      <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+    </svg>
+  </a>
+  <div class="mt-8">
+    <div class="flex gap-3 md:gap-4 border-b border-dark/70" role="tablist">
+      <button
+        class="pd-tab-btn cursor-pointer py-3 text-xs uppercase -mb-px border-b-2 text-brand-600 border-brand-600"
+        data-tab="description"
+        aria-selected="true"
+      >
+        Description
+      </button>
+      <button
+        class="pd-tab-btn cursor-pointer py-3 text-xs md:text-sm uppercase -mb-px border-b-2 text-dark/70 border-transparent hover:border-brand-600"
+        data-tab="features"
+        aria-selected="false"
+      >
+        Features
+      </button>
+      <button
+        class="pd-tab-btn cursor-pointer py-3 text-xs md:text-sm uppercase -mb-px border-b-2 text-dark/70 border-transparent hover:border-brand-600"
+        data-tab="care"
+        aria-selected="false"
+      >
+        Care Instructions
+      </button>
+    </div>
+  </div>
+  <div class="pd-tab-panel mt-8 leading-7" data-panel="description" set:html={product.descriptionHtml} />
+  <div class="pd-tab-panel mt-8 hidden" data-panel="features">
+    <ul class="list-disc list-inside space-y-3">
+      {features.map((feature: any) => <li>{feature.fields[0].value}</li>)}
+    </ul>
+  </div>
+  <div class="pd-tab-panel mt-8 hidden" data-panel="care">
+    <ul class="list-disc list-inside space-y-3">
+      {careInstructions.map((instruction: any) => <li>{instruction.fields[0].value}</li>)}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import { addToCart, openCart } from "@/stores/cart";
+
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>(".pd-tab-btn");
+  const panels = document.querySelectorAll<HTMLElement>(".pd-tab-panel");
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabButtons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute("aria-selected", String(active));
+        b.classList.toggle("text-brand-600", active);
+        b.classList.toggle("border-brand-600", active);
+        b.classList.toggle("text-dark/70", !active);
+        b.classList.toggle("border-transparent", !active);
+      });
+      panels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.panel !== btn.dataset.tab);
+      });
+    });
+  });
+
+  const addBtn = document.getElementById("pd-add-to-cart") as HTMLButtonElement | null;
+  addBtn?.addEventListener("click", () => {
+    const product = JSON.parse(addBtn.dataset.product || "{}");
+    addToCart(product, 1);
+    openCart();
+  });
+</script>

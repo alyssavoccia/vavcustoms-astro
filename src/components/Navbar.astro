@@ -1,0 +1,109 @@
+---
+import { Image } from "astro:assets";
+import logo from "@/assets/images/logo.svg";
+
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/the-shop", label: "The Shop" },
+  { href: "/custom-build", label: "Custom Build" },
+  { href: "/services", label: "Services" },
+  { href: "/store", label: "Store" },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = href => href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+---
+
+<nav class="fixed top-0 left-0 w-full bg-white border-b border-dark-muted/30 z-50">
+  <div class="px-6 py-4 h-16.5 mx-auto flex justify-between items-center">
+    <div class="flex items-center justify-between w-full md:w-auto">
+      <a class="flex items-center gap-1" href="/">
+        <Image class="w-26" src={logo} alt="VAV Customs Logo" />
+      </a>
+      <div class="flex md:hidden">
+        <button
+          id="nav-toggle"
+          type="button"
+          class="hover:text-dark-muted focus:outline-none focus:text-dark-muted cursor-pointer transition duration-150 ease-in-out"
+          aria-label="toggle menu"
+          aria-expanded="false"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+            <line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-close hidden" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div
+      id="nav-menu"
+      class="absolute top-16.75 inset-x-0 z-50 w-full px-6 py-4 transition-all duration-300 ease-in-out bg-white border-b border-dark-muted/30 md:border-0 md:mt-0 md:p-0 md:top-0 md:relative md:bg-transparent md:w-auto md:opacity-100 md:flex md:items-center font-light text-sm opacity-0 translate-x-full md:translate-x-0"
+    >
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:mx-6">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class={`transition-colors duration-150 ${isActive(item.href) ? "text-brand-500" : "text-dark-muted hover:text-brand-500"}`}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <div class="flex md:hidden">
+          <button
+            id="cart-open-mobile"
+            class="relative cursor-pointer text-brand-600 items-center gap-2 py-2 px-4 rounded border border-brand-600 hover:border-brand-500 hover:text-brand-500 transition duration-150 ease-in-out flex"
+            aria-label="Open cart"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <span class="text-xs leading-none">Cart</span>
+            <span class="cart-count absolute -top-2 -right-2 border border-dark-mid bg-lightgray text-dark-mid text-xs rounded-full h-5 w-5 items-center justify-center hidden">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <button
+      id="cart-open-desktop"
+      class="relative cursor-pointer text-brand-600 items-center gap-2 py-2 px-4 rounded border border-brand-600 hover:border-brand-500 hover:text-brand-500 transition duration-150 ease-in-out hidden md:flex"
+      aria-label="Open cart"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+        <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+      </svg>
+      <span class="text-xs leading-none">Cart</span>
+      <span class="cart-count absolute -top-2 -right-2 border border-dark-mid bg-lightgray text-dark-mid text-xs rounded-full h-5 w-5 items-center justify-center hidden">
+        0
+      </span>
+    </button>
+  </div>
+</nav>
+
+<script>
+  const toggleBtn = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-menu");
+  const iconOpen = toggleBtn?.querySelector(".nav-icon-open");
+  const iconClose = toggleBtn?.querySelector(".nav-icon-close");
+
+  let isOpen = false;
+
+  function setOpen(open) {
+    isOpen = open;
+    toggleBtn?.setAttribute("aria-expanded", (open));
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    menu?.classList.toggle("opacity-0", !open);
+    menu?.classList.toggle("translate-x-full", !open);
+    menu?.classList.toggle("opacity-100", open);
+    menu?.classList.toggle("translate-x-0", open);
+  }
+
+  toggleBtn?.addEventListener("click", () => setOpen(!isOpen));
+  menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+</script>

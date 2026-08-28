@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import shelf from "@/assets/images/grid-images/shelf2.jpg";
+import cnc from "@/assets/images/services_cnc.jpg";
+import bathroom from "@/assets/images/grid-images/bathroom1.jpg";
+---
+
+<section class="py-28 px-12">
+  <div class="max-w-screen-2xl mx-auto">
+    <div class="mb-16">
+      <p class="section-label">Our Services</p>
+      <h2 class="section-title">What We Offer</h2>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <div class="p-10">
+        <div class="mb-8">
+          <p class="text-xs text-brand-600 uppercase">01</p>
+          <h3 class="font-heading text-4xl font-bold leading-tight">Custom Furniture</h3>
+        </div>
+        <p class="text-dark-mid leading-relaxed mb-6">Tables, benches, shelving units, and more. If it belongs in a home and is better made in wood, we build it. Each piece is sized, styled, and finished to your exact specification.</p>
+        <ul class="space-y-2 mb-8 ml-6 list-disc text-dark-mid">
+          <li>Dining & coffee tables</li>
+          <li>Floating & wall-mounted shelving</li>
+          <li>Step stools & accent pieces</li>
+          <li>Matching sets for room renovations</li>
+          <li>Cutting boards & charcuterie boards</li>
+        </ul>
+        <div class="flex items-baseline gap-2 pt-6 border-t border-dark-muted/20">
+          <p class="text-xs tracking-widest uppercase text-dark-mid">Starting from</p>
+          <p class="text-2xl font-bold">$350</p>
+        </div>
+      </div>
+      <div class="order-first lg:order-last relative overflow-hidden min-h-75 lg:min-h-125">
+        <Image class="h-full w-full object-cover" src={shelf} alt="Wood Shelf" />
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <div class="p-10">
+        <div class="mb-8">
+          <p class="text-xs text-brand-600 uppercase">02</p>
+          <h3 class="font-heading text-4xl font-bold leading-tight">CNC Machining</h3>
+        </div>
+        <p class="text-dark-mid leading-relaxed mb-6">Precision-cut components, custom shapes, and repeatable parts made to your exact specifications. From one-off pieces to production runs, our CNC capabilities bring complex designs to life with accuracy and consistency.</p>
+        <ul class="space-y-2 mb-8 ml-6 list-disc text-dark-mid">
+          <li>Custom-cut panels, parts & components</li>
+          <li>Precision joinery & complex shapes</li>
+          <li>Templates, patterns & prototypes</li>
+          <li>Repeatable parts for larger projects</li>
+          <li>Detailed engraving & routed surfaces</li>
+        </ul>
+        <div class="flex items-baseline gap-2 pt-6 border-t border-dark-muted/20">
+          <p class="text-xs tracking-widest uppercase text-dark-mid">Starting from</p>
+          <p class="text-2xl font-bold">$350</p>
+        </div>
+      </div>
+      <div class="order-first relative overflow-hidden min-h-full">
+        <Image class="absolute inset-0 h-full w-full object-cover object-bottom" src={cnc} alt="Bakery Sign made from wood" />
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <div class="p-10">
+        <div class="mb-8">
+          <p class="text-xs text-brand-600 uppercase">03</p>
+          <h3 class="font-heading text-4xl font-bold leading-tight">Vanities & Cabinets</h3>
+        </div>
+        <p class="text-dark-mid leading-relaxed mb-6">Built-in storage designed around your space, your style, and the way you use it. From bathroom vanities to custom cabinetry, each piece is carefully crafted for a precise fit, thoughtful storage, and a finished look that feels built into the home.</p>
+        <ul class="space-y-2 mb-8 ml-6 list-disc text-dark-mid">
+          <li>Bathroom & double-sink vanities</li>
+          <li>Built-in & wall-to-wall cabinetry</li>
+          <li>Custom storage & organizers</li>
+          <li>Linen, laundry & utility cabinets</li>
+          <li>Matching cabinetry for whole-room renovations</li>
+        </ul>
+        <div class="flex items-baseline gap-2 pt-6 border-t border-dark-muted/20">
+          <p class="text-xs tracking-widest uppercase text-dark-mid">Starting from</p>
+          <p class="text-2xl font-bold">$350</p>
+        </div>
+      </div>
+      <div class="order-first lg:order-last relative overflow-hidden min-h-75 lg:min-h-125">
+        <Image class="absolute inset-0 h-full w-full object-cover" src={bathroom} alt="Wood Shelf" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Seo from "@/components/Seo.astro";
+---
+
+<BaseLayout>
+  <Seo slot="head" title="Page Not Found | VAV Customs" description="The page you're looking for doesn't exist or may have been moved." noindex />
+  <section class="relative flex flex-1 items-center justify-center px-6 py-16 overflow-hidden min-h-[70vh]">
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <span class="text-[180px] md:text-[260px] font-bold text-midgray select-none tracking-wider">404</span>
+    </div>
+    <div class="relative z-10 w-full max-w-xl text-center backdrop-blur-sm py-10">
+      <h1 class="mt-8 text-3xl font-semibold text-dark md:text-4xl">Page not found</h1>
+      <p class="mt-4 text-dark-mid/80 text-lg">The page you're looking for doesn't exist or may have been moved.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+        <button id="go-back-btn" class="btn btn-dark flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={2} stroke-linecap="round" stroke-linejoin="round" class="nav-icon-open" aria-hidden="true">
+            <path d="M6 8L2 12L6 16"/><path d="M2 12H22"/>
+          </svg>
+          Go back
+        </button>
+        <a href="/" class="btn btn-primary">Take me home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.getElementById("go-back-btn")?.addEventListener("click", () => history.back());
+</script>

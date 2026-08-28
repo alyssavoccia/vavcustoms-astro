@@ -1,0 +1,77 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Seo from "@/components/Seo.astro";
+import ProductGallery from "@/components/ProductGallery.astro";
+import ProductDetails from "@/components/ProductDetails.astro";
+import ProductShopMore from "@/components/ProductShopMore.astro";
+import { getAllProductHandles, getProductByHandle } from "@/lib/shopify";
+
+export async function getStaticPaths() {
+  const handles = await getAllProductHandles();
+
+  const paths = await Promise.all(
+    handles.map(async (handle) => {
+      const product = await getProductByHandle(handle);
+      return { params: { handle }, props: { product } };
+    }),
+  );
+
+  return paths.filter((p) => p.props.product);
+}
+
+const { product } = Astro.props;
+
+const plainDescription = product.descriptionHtml
+  ? product.descriptionHtml
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 160)
+  : `${product.title} | VAV Customs.`;
+
+const productImage = product.images?.edges?.[0]?.node?.url;
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.title,
+  image: productImage ? [productImage] : undefined,
+  description: plainDescription,
+  offers: {
+    "@type": "Offer",
+    priceCurrency: product.priceRange.minVariantPrice.currencyCode,
+    price: product.priceRange.minVariantPrice.amount,
+    availability: product.variants.edges[0]?.node.availableForSale
+      ? "https://schema.org/InStock"
+      : "https://schema.org/OutOfStock",
+  },
+};
+---
+
+<BaseLayout>
+  <Seo
+    slot="head"
+    title={`${product.title} | VAV Customs`}
+    description={plainDescription}
+    keywords={`${product.title}, woodworking, custom, one-of-a-kind`}
+    image={productImage}
+  />
+
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(productSchema)}
+  />
+
+  <div class="fixed w-full mt-16.5 text-xs bg-lightgray border-y border-midgray py-5 px-12 flex items-center gap-4 z-50">
+    <a href="/store" class="hover:text-dark/80 transition duration-150 ease-in-out">Store</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{product.title}</span>
+  </div>
+  <div class="grid grid-cols-1 gap-20 md:grid-cols-2 max-w-7xl mx-auto py-20 px-12 mt-24">
+    <ProductGallery product={product} />
+    <ProductDetails product={product} />
+  </div>
+  <ProductShopMore />
+</BaseLayout>

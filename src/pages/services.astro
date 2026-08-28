@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Seo from "@/components/Seo.astro";
+import BlueprintBg from "@/components/BlueprintBg.astro";
+import ServicesList from "@/components/ServicesList.astro";
+import BuildProcess from "@/components/BuildProcess.astro";
+import FaqList from "@/components/FaqList.astro";
+---
+
+<BaseLayout>
+  <Seo
+    slot="head"
+    title="Services | VAV Customs"
+    description="Custom woodworking company specializing in high quality, one-of-a-kind pieces."
+  />
+
+  <div class="relative mt-14 md:mt-16.5 bg-lightgray py-20 px-12 text-center">
+    <BlueprintBg />
+    <div class="relative">
+      <h1 class="font-heading font-bold text-dark text-3xl md:text-6xl">Services</h1>
+      <p class="text-dark/70 mt-3 max-w-md mx-auto">
+        A look at the different services we offer, including custom woodworking, CNC machining, and more.
+      </p>
+    </div>
+  </div>
+  <ServicesList />
+  <BuildProcess />
+  <FaqList />
+</BaseLayout>

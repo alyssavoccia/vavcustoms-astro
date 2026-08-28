@@ -1,0 +1,26 @@
+---
+import ProductCard from "@/components/ProductCard.astro";
+import { getProducts } from "@/lib/shopify";
+
+const products = await getProducts(20);
+---
+
+<section class="py-28 px-12">
+  <div class="max-w-screen-2xl mx-auto">
+    <div class="mb-12">
+      <p class="section-label">Our Work</p>
+      <h2 class="section-title">Shop All Products</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0.5 bg-lightbrown">
+      {
+        products.length === 0 ? (
+          <p class="text-dark-mid col-span-full text-center py-12">
+            Products will appear here once your Shopify store is connected.
+          </p>
+        ) : (
+          products.map((product) => <ProductCard product={product} />)
+        )
+      }
+    </div>
+  </div>
+</section>

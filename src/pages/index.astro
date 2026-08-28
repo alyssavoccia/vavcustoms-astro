@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Seo from "@/components/Seo.astro";
+import Hero from "@/components/Hero.astro";
+import LatestProducts from "@/components/LatestProducts.astro";
+import Services from "@/components/Services.astro";
+import CustomWork from "@/components/CustomWork.astro";
+import ProjectGallery from "@/components/ProjectGallery.astro";
+import AboutMe from "@/components/AboutMe.astro";
+---
+
+<BaseLayout>
+	<Seo 
+		slot="head"
+		title="Home | VAV Customs"
+		description="Custom woodworking company specializing in high quality, one-of-a-kind pieces to satisfy your unique needs."
+	/>
+  <Hero />
+	<LatestProducts />
+	<Services />
+	<CustomWork />
+	<ProjectGallery />
+	<AboutMe />
+</BaseLayout>

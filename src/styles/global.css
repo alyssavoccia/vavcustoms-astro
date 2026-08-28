@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Google Sans", sans-serif;
+
+  --text-xxs: 0.625rem;
+
+  --color-dark: #1a1a1a;
+  --color-dark-mid: #404040;
+  --color-dark-muted: #7f817e;
+
+  --color-lightgray: #f0f0f0;
+  --color-midgray: #dedede;
+
+  --color-brand-50: #fdf7ed;
+  --color-brand-100: #f9e8cc;
+  --color-brand-200: #f3d094;
+  --color-brand-300: #ecb25d;
+  --color-brand-400: #e89937;
+  --color-brand-500: #e07820;
+  --color-brand-600: #c65819;
+  --color-brand-700: #a53d18;
+  --color-brand-800: #86311a;
+  --color-brand-900: #6f2918;
+  --color-brand-950: #3f1309;
+}
+
+@layer components {
+  body {
+    @apply font-body text-dark overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded border cursor-pointer text-sm transition duration-150 ease-in-out;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 border-brand-500 text-dark hover:bg-brand-400 hover:border-brand-400;
+  }
+
+  .btn-secondary {
+    @apply border-dark text-dark hover:border-brand-500 hover:text-brand-500;
+  }
+
+  .btn-dark {
+    @apply bg-dark border-dark text-white hover:bg-dark/80 hover:border-dark/80;
+  }
+
+  .btn-white-outline {
+    @apply border-white text-white;
+  }
+
+  .section-label {
+    @apply inline-flex text-brand-700 text-xs uppercase tracking-widest mb-2;
+  }
+
+  .section-title {
+    @apply font-heading font-bold text-3xl md:text-5xl;
+  }
+}
