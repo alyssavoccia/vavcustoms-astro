@@ -2,10 +2,10 @@
 import BlueprintBg from "@/components/BlueprintBg.astro";
 
 const steps = [
-  { num: "01", title: "Design", desc: "Discuss your project, dimensions, and desired finish." },
-  { num: "02", title: "Material", desc: "Source the perfect wood for your project, ensuring the best quality." },
-  { num: "03", title: "Build", desc: "Craft your project with precision and attention to detail." },
-  { num: "04", title: "Finish", desc: "Apply the desired finish and prepare it for shipping or pick up." },
+  { title: "Design", desc: "Discuss your project, dimensions, and desired finish." },
+  { title: "Material", desc: "Source the perfect wood for your project, ensuring the best quality." },
+  { title: "Build", desc: "Craft your project with precision and attention to detail." },
+  { title: "Finish", desc: "Apply the desired finish and prepare it for shipping or pick up." },
 ];
 ---
 
@@ -13,14 +13,12 @@ const steps = [
   <BlueprintBg />
   <div class="relative max-w-screen-2xl mx-auto">
     <div class="mb-10">
-      <p class="section-label text-brand-500">How It Works</p>
       <h2 class="section-title">The Build Process</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1">
       {
         steps.map((step) => (
           <div class="p-8 bg-midgray/20 border border-dark-muted/20 rounded-md">
-            <div class="text-xs text-brand-600 tracking-wide mb-1.5">{step.num}</div>
             <h3 class="font-heading text-lg font-bold mb-1">{step.title}</h3>
             <p class="text-dark/70">{step.desc}</p>
           </div>

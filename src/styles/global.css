@@ -61,10 +61,6 @@
     @apply border-white text-white;
   }
 
-  .section-label {
-    @apply inline-flex text-brand-700 text-xs uppercase tracking-widest mb-2;
-  }
-
   .section-title {
     @apply font-heading font-bold text-3xl md:text-5xl;
   }
