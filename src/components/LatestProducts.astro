@@ -25,7 +25,7 @@ const products = await getProducts(4);
             Products will appear here once your Shopify store is connected.
           </p>
         ) : (
-          products.map((product) => <ProductCard product={product} />)
+          products.map((product: unknown) => <ProductCard product={product} />)
         )
       }
     </div>

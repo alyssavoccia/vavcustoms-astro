@@ -58,7 +58,7 @@
   }
 
   .btn-white-outline {
-    @apply border-white text-white;
+    @apply border-white text-white hover:bg-white hover:text-dark;
   }
 
   .section-title {
